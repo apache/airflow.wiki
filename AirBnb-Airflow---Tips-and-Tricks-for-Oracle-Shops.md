@@ -10,15 +10,24 @@ Oracle users an SID to identify a unique database instance.  Oracle also has an 
 
 To create a connection.
 1.  Go to Admin | Connections | Create
+
 1.  Name your connection
+
 1.  Select connection type: Oracle
+
 1.  Enter your hostname in the following format: NameOrIP:PORT#/SID
     Example(s): 10.0.0.111:1521/orcl **or** weshouldhaveusedpostgres.ourdomain.com:1521/dev
+
 1.  Enter your username in both the schema and login fields
+
 1.  Enter your password in the password field.
+
 1.  Save and continue.
+
 1.  Go to Data Profiling | Add Hoc Query
+
 1.  Select your connection name in the dropdown
+
 1.  Test:
   1.  Type `select * from dual` in the code window
   1.  Click run   
