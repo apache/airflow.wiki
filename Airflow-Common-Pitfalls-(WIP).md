@@ -12,18 +12,18 @@ Airflow has a lot of great features and is a fast moving project. As such, there
   * Scheduler
   * Workers (possibly)
 
-* Start Date vs. Execution Date
+* When setting a schedule, align the start date with the schedule. If a schedule is to run at 2am UTC, the start-date should also be at 2am UTC
 
-When setting a schedule, align the start date with the schedule. If a schedule is to run at 2am UTC, the start-date should also be at 2am UTC
+* Bash Operator - Jinja templating and the bash commands
+  * Described [here](https://github.com/airbnb/airflow/issues/1017) : see below. You need to add a space after the script name in cases where you are directly calling a bash scripts in the `bash_command` attribute of `BashOperator` - this is because the Airflow tries to apply a Jinja template to it, which will fail.
+```
+t2 = BashOperator(
+task_id='sleep',
+bash_command="/home/batcher/test.sh", // This fails with `Jinja template not found` error
+#bash_command="/home/batcher/test.sh ", // This works (has a space after)
+dag=dag)
+```
 
-* Bash Operator
-- Run in UTC
-- When setting a schedule, align the start date with the schedule. If a schedule is to run at 2am UTC, the start-date should also be at 2am UTC
-- When needing to change your start_date, change the name of the dag (a.k.a. dag_id) - I follow the convention : my_dag_v1, my_dag_v2,my_dag_v3, my_dag_v4,etc...
-- Skipped and Depends on Past : explain this!
-- Jinja templating and the bash commands
-
-- When needing to change your start_date, change the name of the dag (a.k.a. dag_id) - I follow the convention : my_dag_v1, my_dag_v2,my_dag_v3, my_dag_v4,etc...
-- Skipped and Depends on Past : explain this!
-- Jinja templating and the bash commands
-
+* When needing to change your start_date, change the name of the dag (a.k.a. dag_id) - I follow the convention : my_dag_v1, my_dag_v2,my_dag_v3, my_dag_v4,etc...
+* Skipped and Depends on Past
+  * You cannot have `depends_on_past=True` for tasks that can be skipped by a `BranchPythonOperator` or `ShortCircuitOperator`. The reason is that future tasks will never be scheduled since a `Skipped` task is not considered `successful`. The scheduler only schedules a task if a previous task_instance (a.k.a. same task but previous run) is `Success` - Skipped does not get counted as a `Success` currently.
