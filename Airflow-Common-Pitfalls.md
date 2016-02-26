@@ -5,6 +5,9 @@ Airflow has a lot of great features and is a fast moving project. As such, there
 ***
 
 # Details
+* Understanding the `execution date` 
+  * Airflow was developed as a solution for ETL needs. In the ETL world, you typically summarize data. So, if I want to summarize data for `2016-02-19`, I would do it at `2016-02-20 midnight GMT`, which would be right after all data for `2016-02-19` becomes available. 
+  * This date is available to you in both Jinja and a Python callable's context in many forms as documented [here](http://pythonhosted.org/airflow/code.html#default-variables). As a note `ds` refers to `date_string`, not `date start` as may be confusing to some. 
 
 * Run your entire Airflow infrastructure in UTC. Airflow was developed at Airbnb, where every system runs on UTC (GMT). As a result, various parts of Airflow assume that the system (and database) timezone is UTC (GMT). This includes:
   * Webserver
