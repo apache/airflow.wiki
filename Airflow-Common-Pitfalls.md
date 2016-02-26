@@ -24,6 +24,6 @@ bash_command="/home/batcher/test.sh", // This fails with `Jinja template not fou
 dag=dag)
 ```
 
-* When needing to change your start_date, change the name of the dag (a.k.a. dag_id) - I follow the convention : my_dag_v1, my_dag_v2,my_dag_v3, my_dag_v4,etc...
+* When needing to change your start_date, change the name of the dag (a.k.a. dag_id) - I follow the convention : `my_dag_v1`, `my_dag_v2`, `my_dag_v3`, `my_dag_v4`, etc...
 * Skipped and Depends on Past
-  * You cannot have `depends_on_past=True` for tasks that can be skipped by a `BranchPythonOperator` or `ShortCircuitOperator`. The reason is that future tasks will never be scheduled since a `Skipped` task is not considered `successful`. The scheduler only schedules a task if a previous task_instance (a.k.a. same task but previous run) is `Success` - Skipped does not get counted as a `Success` currently.
+  * You cannot have `depends_on_past=True` for tasks that can be skipped by a `BranchPythonOperator` or `ShortCircuitOperator`. The reason is that future tasks will never be scheduled since a `Skipped` task is not considered `successful` by the scheduler. Said another way, the scheduler only schedules a task if a previous task_instance (a.k.a. same task but previous run) is `Success` - `Skipped` does not get counted as a `Success` currently.
