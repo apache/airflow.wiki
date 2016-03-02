@@ -15,6 +15,8 @@ Airflow has a lot of great features and is a fast moving project. As such, there
   * Scheduler
   * Workers (possibly)
 
+* Restart your scheduler process to get a clean environment every once in a while. Use `--num_runs N` scheduler CLI option to make it stop after N runs and have some supervisor ensuring it is always running. See [issue 698](https://github.com/airbnb/airflow/issues/698#issuecomment-160666479)
+
 * When setting a schedule, align the start date with the schedule. If a schedule is to run at 2am UTC, the start-date should also be at 2am UTC
 
 * Bash Operator - Jinja templating and the bash commands
@@ -30,3 +32,10 @@ dag=dag)
 * `Skipped` and `Depends on Past`
   * You cannot have `depends_on_past=True` for tasks that can be skipped by a `BranchPythonOperator` or `ShortCircuitOperator`. The reason is that future tasks will never be scheduled since a `Skipped` task is not considered `successful` by the scheduler. Said another way, the scheduler only schedules a task if a previous task_instance (a.k.a. same task but previous run) is `Success` - `Skipped` does not get counted as a `Success` currently.
 * When talking to MySQL, please use `mysqlclient`, not pymysql, which isn't supported as mentioned on https://github.com/airbnb/airflow/issues/1071
+
+*** 
+
+Other useful Tips and Tricks: 
+
+* [Airflow: Tips, Tricks, and Pitfalls @ Handy] (https://medium.com/handy-tech/airflow-tips-tricks-and-pitfalls-9ba53fba14eb#.2zt0krkn2)
+* [Best practices with Airflow (Max) nov 2015](https://youtu.be/dgaoqOZlvEA)
