@@ -36,7 +36,7 @@ dag=dag)
 * `Skipped` and `Depends on Past`
   * You cannot have `depends_on_past=True` for tasks that can be skipped by a `BranchPythonOperator` or `ShortCircuitOperator`. The reason is that future tasks will never be scheduled since a `Skipped` task is not considered `successful` by the scheduler. Said another way, the scheduler only schedules a task if a previous task_instance (a.k.a. same task but previous run) is `Success` - `Skipped` does not get counted as a `Success` currently.
 * When talking to MySQL, please use `mysqlclient`, not pymysql, which isn't supported as mentioned on https://github.com/airbnb/airflow/issues/1071
-
+* Using a start_date of datetime.now() can lead to unpredictable behavior, and your DAG never starting. See [this](http://stackoverflow.com/questions/33126159/airflow-not-scheduling-correctly-python) post for details. It's recommended to subtract a timespan to force the scheduler to recognize the start_date.
 *** 
 
 Other useful Tips and Tricks: 
