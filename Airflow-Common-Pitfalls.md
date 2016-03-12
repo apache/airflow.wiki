@@ -5,6 +5,7 @@ Airflow has a lot of great features and is a fast moving project. As such, there
 ***
 
 # Details
+* We [currently] don't support more than one DAG definition per python file
 * Configuring parallelism in airflow.cfg
   * parallelism = number of physical python processes the scheduler can run
   * dag_concurrency = the number of TIs to be allowed to run PER-dag at once
