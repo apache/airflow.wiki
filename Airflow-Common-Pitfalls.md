@@ -5,7 +5,9 @@ Airflow has a lot of great features and is a fast moving project. As such, there
 ***
 
 # Details
-* We [currently] don't support more than one DAG definition per python file
+* We do support more than one DAG definition per python file, but it is not recommended as we would like better isolation between DAGs from a fault and deployment perspective and multiple DAGs in the same file goes against that.
+For now, make sure that the dag object is in the global namespace : you can use the globals dict as in `globals()[dag_id] = DAG(...)`
+
 * Configuring parallelism in airflow.cfg
   * parallelism = number of physical python processes the scheduler can run
   * dag_concurrency = the number of TIs to be allowed to run PER-dag at once
