@@ -7,6 +7,8 @@ We count on input from the community in the form of [issues](https://github.com/
 
 Champions are typically committers, but don't need to be. These Road Map Items require a commitment from the champion to corral the efforts of one or more developers to drive the development of the Road Map item. Similarly, a developer may contact the champion to be assigned work if he/she is interested in a particular area.
 
+
+***
 ### Roadmap
 * *Fault-isolation & dependency isolation*
   * via better packaging/execution - **Champion : Max**
