@@ -8,3 +8,28 @@ We count on input from the community in the form of [issues](https://github.com/
 Champions are typically committers, but don't need to be. These Road Map Items require a commitment from the champion to corral the efforts of one or more developers to drive the development of the Road Map item. Similarly, a developer may contact the champion to be assigned work if he/she is interested in a particular area.
 
 ### Roadmap
+* *Fault-isolation & dependency isolation*
+  * via better packaging/execution - **Champion : Max**
+* *Rethink Start Date Handling*
+  * The start date is confusing and not consistently handled or exposed throughout the web app. If I recall correctly, in some places, the execution date and start date are reversed.
+* *Remove Start_Date & Interval from the DAG and let them be set by a UI calendar widget*
+  * This way, they will only be set to allowed values! 
+* *Ensure correct handling of Skipped tasks* - **Champion : Sid**
+  * `depends_on_past=True and Skipped` : https://github.com/airbnb/airflow/issues/1155 (Fixed)
+  * `DAGs or Tasks that we would like to manually skip` as described in https://github.com/airbnb/airflow/issues/262
+  * `DAGs that specific only_run_latest` as in https://github.com/airbnb/airflow/issues/59
+    * In these cases, we want to skip DAG Runs except for the latest. Unfortunately, if we skip all but the latest, the latest will not run if `depends_on_past=True`
+* *Concurrency Limits Not Honored : max active, concurrency, pool*
+* *Backfill offers a parallel code path to scheduling*
+  * As such, it may not honor concurrent parameters
+  * Backfill should add DagRuns and defer to the scheduler. 
+    * This will avoid incomplete duplication of logic between Backfill and Scheduler. 
+    * This will also expose all runs in the DAGRuns view, not just the ones created/used by the scheduler
+* *Only Run Latest* - **Champion : Sid**
+  * For cases where we need to only run the latest in a series of task instance runs and mark the others as skipped. For example, we may have job to execute a DB snapshot every day. If the DAG is paused for 5 days and then unpaused, we don’t want to run all 5, just the latest. With this feature, we will provide “cron” functionality for task scheduling that is not related to ETL
+* *Backfill Oddity* : needs one successful run!
+* *Security*
+  * Kerberize API, Webaccess - **Champion: Bolke**
+  * Role based access to Web (UI) - **Champion: Chris**
+* *CLI to use API*
+* *Improving Testing* 
