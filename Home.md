@@ -15,7 +15,7 @@ Airflow is a platform to programmatically author, schedule and monitor workflows
 ### Documentation
 There are several places where you will find documentation about Airflow. Here's a guide:
 * For documentation on the Airflow Platform & APIs, go [here](http://pythonhosted.org/airflow/)
-* For documentation on Airflow deployments at different companies, see the **Community Deployments** section below
+* For documentation on Airflow deployments at different companies, see the [Community Deployments](https://github.com/airbnb/airflow/wiki#community-deployments) section below
 
 ***
 ### Community Deployments 
