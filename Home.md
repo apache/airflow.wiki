@@ -7,3 +7,4 @@ TOC
 * [Roadmap](https://github.com/airbnb/airflow/wiki/Roadmap)
 * [Roles](https://github.com/airbnb/airflow/wiki/Roles)
 * [Committers](https://github.com/airbnb/airflow/wiki/Committers)
+* [Common Pitfalls](https://github.com/airbnb/airflow/wiki/Common-Pitfalls)
