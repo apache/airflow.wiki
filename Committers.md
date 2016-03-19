@@ -1,0 +1,8 @@
+* [@mistercrunch](https://github.com/mistercrunch) (Maxime "Max" Beauchemin)
+* [@r39132](https://github.com/r39132) (Siddharth "Sid" Anand)
+* [@criccomini](https://github.com/criccomini) (Chris Riccomini)
+* [@bolkedebruin](https://github.com/bolkedebruin) (Bolke de Bruin)
+* [@artwr](https://github.com/artwr) (Arthur Wiedmer)
+* [@jlowin](https://github.com/jlowin) (Jeremiah Lowin)
+* [@patrickleotardif](https://github.com/patrickleotardif) (Patrick Leo Tardif)
+* [@aoen](https://github.com/aoen) (Dan Davydov)
