@@ -6,3 +6,4 @@ TOC
 * [Announcements](https://github.com/airbnb/airflow/wiki/Announcements)
 * [Roadmap](https://github.com/airbnb/airflow/wiki/Roadmap)
 * [Roles](https://github.com/airbnb/airflow/wiki/Roles)
+* [Committers](https://github.com/airbnb/airflow/wiki/Committers)
