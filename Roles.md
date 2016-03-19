@@ -11,7 +11,7 @@ The PMC is a group of maintainers that drives changes in the way Airflow is mana
 
 **Committers/Maintainers**
 
-Committers are responsible for:
+[Committers](https://github.com/airbnb/airflow/wiki/Committers) are responsible for:
 * Championing one or more items on the [Roadmap](https://github.com/airbnb/airflow/wiki/Roadmap)
 * Reviewing & Merging [PRs](https://github.com/airbnb/airflow/pulls)
 * Scanning and responding to issues on the [issues](https://github.com/airbnb/airflow/issues) list
