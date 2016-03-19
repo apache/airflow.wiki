@@ -15,7 +15,8 @@ Airflow is a platform to programmatically author, schedule and monitor workflows
 ### Documentation
 There are several places where you will find documentation about Airflow. Here's a guide:
 * For documentation on the Airflow Platform & APIs, go [here](http://pythonhosted.org/airflow/)
-* For documentation on Airflow deployments at different companies, see the [Community Deployments](https://github.com/airbnb/airflow/wiki#community-deployments) section below
+* For documentation on 3rd party hooks/operators, see [Community Contributed Hooks/Operators](https://github.com/airbnb/airflow/wiki#community-deployments) below
+* For documentation on Airflow deployments at different companies, see [Community Deployments](https://github.com/airbnb/airflow/wiki#community-deployments) below
 
 ***
 ### Community Deployments 
@@ -23,3 +24,7 @@ Add your company along with links to any wiki pages, blogs, videos, & presentati
 * Agari
   * [Resilient Predictive Data Pipelines @ QCon London 2016](http://www.slideshare.net/r39132/resilient-predictive-data-pipelines-qcon-london-2016)
   * [Airflow @ Agari](https://www.agari.com/airflow-agari/) 
+
+***
+### Community Contributed Hooks and Operators 
+
