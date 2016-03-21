@@ -10,6 +10,9 @@ Champions are typically committers, but don't need to be. These Road Map Items r
 
 ***
 ### Roadmap
+* *Move towards Apache-community Friendly Licensed Dependencies*
+  * Survey all of our dependencies and ensure they meet with Apache licensing requirements : note [Apache License Black List](http://www.apache.org/legal/resolved.html#category-x)
+
 * *Remove Dependence on running everything in UTC or in a single TZ*
 
 * *Fault-isolation & dependency isolation*
