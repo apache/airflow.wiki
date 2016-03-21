@@ -14,7 +14,7 @@ Airflow is a platform to programmatically author, schedule and monitor workflows
 
 ***
 ### Documentation
-There are several places where you will find documentation about Airflow. The process of building the python-hosted documentation is both manual and troublesome. As a result, it's not the ideal method for a community as fast-growing as ours to share ideas, solutions, designs, and documentation. We will keep the Airflow Platform and API documentation on python-hosted. Updates to that documentation can be submitted via Pull-requests by anyone, but committers must review, merge, and retrigger documentation builds! For everything else, please use the wiki. The wiki is for the community to add/modify/share information on 3rd party hooks/operators. The majority of contributions tend to be in this area and we want it to be as smooth as possible. Additionally, we encourage the community to document and share their Airflow use-cases, system architecture, and operation/deployment details. Please also us the wiki for that!
+There are several places where you will find documentation about Airflow. The process of building the python-hosted documentation is both manual and troublesome. As a result, it's not the ideal method for a community as fast-growing as ours to share ideas, solutions, designs, and documentation. We will keep the Airflow Platform and API documentation on python-hosted. Updates to that documentation can be submitted via Pull-requests by anyone, but committers must review, merge, and retrigger documentation builds! For everything else, please use the wiki. The wiki is for the community to add/modify/share information on 3rd party hooks/operators. The majority of contributions tend to be in this area and we want it to be as smooth as possible. Additionally, we encourage the community to document and share their Airflow use-cases, DAG designs, system architecture, and operation/deployment details. Please also us the wiki for that!
 
 Here's a summary:
 * For documentation on the Airflow Platform & APIs, go [here](http://pythonhosted.org/airflow/)
@@ -23,7 +23,7 @@ Here's a summary:
 
 ***
 ### Community Deployments 
-Add your company along with links to any wiki pages, blogs, videos, & presentations
+In this section, we would like you to share your use-cases, DAG designs, system architecture, and deployment/operational details. You can provide links to any wiki pages, blogs, videos, & presentations.
 * Agari
   * [Resilient Predictive Data Pipelines @ QCon London 2016](http://www.slideshare.net/r39132/resilient-predictive-data-pipelines-qcon-london-2016)
   * [Airflow @ Agari](https://www.agari.com/airflow-agari/) 
