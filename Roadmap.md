@@ -28,6 +28,9 @@ Champions are typically committers, but don't need to be. These Road Map Items r
 * *Remove Start_Date & Interval from the DAG and let them be set by a UI calendar widget*
   * This way, they will only be set to allowed values! 
 
+* *Streamline workflow* - **Champion : Jeremiah**
+  * See (proposal)[https://github.com/airbnb/airflow/wiki/Proposal:-streamlined-workflow]
+
 * *Ensure correct handling of Skipped tasks* - **Champion : Sid**
   * `depends_on_past=True and Skipped` : [1155](https://github.com/airbnb/airflow/issues/1155) **(Fixed)**
   * `DAGs or Tasks that we would like to manually skip` as described in [262](https://github.com/airbnb/airflow/issues/262)
