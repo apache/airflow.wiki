@@ -29,7 +29,7 @@ Champions are typically committers, but don't need to be. These Road Map Items r
   * This way, they will only be set to allowed values! 
 
 * *Streamline workflow* - **Champion : Jeremiah**
-  * See (proposal)[https://github.com/airbnb/airflow/wiki/Proposal:-streamlined-workflow]
+  * See [proposal](https://github.com/airbnb/airflow/wiki/Proposal:-streamlined-workflow)
 
 * *Ensure correct handling of Skipped tasks* - **Champion : Sid**
   * `depends_on_past=True and Skipped` : [1155](https://github.com/airbnb/airflow/issues/1155) **(Fixed)**
