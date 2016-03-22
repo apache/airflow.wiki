@@ -22,7 +22,7 @@ Champions are typically committers, but don't need to be. These Road Map Items r
 * *Fault-isolation & dependency isolation*
   * via better packaging/execution - **Champion : Max**
 
-* *Rethink Start Date Handling*
+* *Rethink Start Date Handling* - **Champion : Jeremiah**
   * The start date is confusing and not consistently handled or exposed throughout the web app. If I recall correctly, in some places, the execution date and start date are reversed.
 
 * *Remove Start_Date & Interval from the DAG and let them be set by a UI calendar widget*
