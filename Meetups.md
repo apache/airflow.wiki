@@ -14,5 +14,5 @@ The general meetup format will be as follows :
 * New Common Pitfalls & Tricky Concepts
 * Stories from the Trenches
   * One or more invited community members/speakers
-* Breakout
+* Breakout Sessions
 * Open Q & A, Community Announcements
