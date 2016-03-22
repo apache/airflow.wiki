@@ -1,5 +1,24 @@
 # Functional Airflow
 
+---
+
+### To do
+
+- Revise `start_date`
+  - [ ] optional for DAGs
+  - [ ] remove for Tasks
+- [ ] Add sensible defaults for all parameters
+- [ ] Autogenerate task_ids?
+- [ ] Defer/infer DAG membership
+- Syntactic sugar
+  - [ ] @decorator syntax for creating tasks
+  - [ ] DAGs as context managers
+  - [ ] "pipe" chain syntax
+  - [ ] "call" chain syntax?
+
+
+---
+
 ## Objective
 Minimize required arguments for creating DAGs and tasks by auto-generating or inferring them where possible. Take advantage of Python syntax and processing to streamline code.
 
