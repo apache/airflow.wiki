@@ -10,6 +10,8 @@ Champions are typically committers, but don't need to be. These Road Map Items r
 
 ***
 ### Roadmap
+* *More Frequent Release Cycles* - **Champion : Max**
+
 * *Move towards Apache-community Friendly Licensed Dependencies*
   * Survey all of our dependencies and ensure they meet with Apache licensing requirements : note [Apache License Black List](http://www.apache.org/legal/resolved.html#category-x)
 
