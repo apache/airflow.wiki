@@ -38,9 +38,14 @@ Champions are typically committers, but don't need to be. These Road Map Items r
     * In these cases, we want to skip DAG Runs except for the latest. Unfortunately, if we skip all but the latest, the latest will not run if `depends_on_past=True`
 
 * *Concurrency Limits Not Honored : max active, concurrency, pool*
+  * Some overlap with the following item!
+    * https://github.com/airbnb/airflow/issues/1057 (pool over-subscription)
+    * https://github.com/airbnb/airflow/issues/1085 (concurrency not honored)
 
 * *Backfill offers a parallel code path to scheduling*
   * As such, it may not honor concurrent parameters
+    * https://github.com/airbnb/airflow/issues/1057 (pool over-subscription)
+    * https://github.com/airbnb/airflow/issues/1085 (concurrency not honored)
   * Backfill should add DagRuns and defer to the scheduler. 
     * This will avoid incomplete duplication of logic between Backfill and Scheduler. 
     * This will also expose all runs in the DAGRuns view, not just the ones created/used by the scheduler
