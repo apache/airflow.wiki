@@ -1,4 +1,9 @@
 ***
+### March 24, 2016
+* Folks, A new release candidate version of Airflow is ready for the community to try : `1.7.0rc1`
+ * Please check it out and report any issues that you see.
+
+***
 ### March 19, 2016
 * This week, we applied for Airflow's entry to the Apache Incubator
   * [Airflow Proposal](https://wiki.apache.org/incubator/AirflowProposal)
