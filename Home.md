@@ -27,6 +27,7 @@ In this section, we would like you to share your use-cases, DAG designs, system 
 * Agari
   * [Resilient Predictive Data Pipelines @ QCon London 2016](http://www.slideshare.net/r39132/resilient-predictive-data-pipelines-qcon-london-2016)
   * [Airflow @ Agari](https://www.agari.com/airflow-agari/) 
+  * [Automated Model Building with EMR, Spark, and Airflow @ Agari](https://www.agari.com/automated-model-building-emr-spark-airflow/)
 
 ***
 ### Community Contributed Hooks and Operators 
