@@ -1,4 +1,8 @@
 ***
+### March 28, 2016
+* Folks, A new release (`1.7.0`) is out via [Pypi](https://pypi.python.org/pypi/airflow/1.7.0) and [git tag](https://github.com/airbnb/airflow/releases/tag/1.7.0)
+
+***
 ### March 24, 2016
 * Folks, A new release candidate version of Airflow is ready for the community to try : `1.7.0rc1`
  * Please check it out and report any [issues](https://github.com/airbnb/airflow/issues/new) that you see
