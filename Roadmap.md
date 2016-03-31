@@ -62,3 +62,6 @@ Champions are typically committers, but don't need to be. These Road Map Items r
 * *CLI to use API*
 
 * *Improving Testing* 
+
+* *Revamp Connections UI*
+  * Increasingly, connections are putting fields in "extras", which works but means the correct fields are almost impossible to discover for new users. JDBCHook and GCloud hack the UI screen to show fields which are then automatically put into "extras", and that behavior should be supported more widely.
