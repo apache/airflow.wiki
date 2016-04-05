@@ -43,6 +43,10 @@ dag=dag)
 *** 
 * Solving MySQL Server has gone away
   * you may have an issue with your connection pool keeping connections open too long and checking out an old connection for you. To get a fresh connection, you can set the sql_alchemy_pool_recycle option in your configuration. Set this sql_alchemy_pool_recycle to the number of seconds of time in the connection pool between checkouts that you want a new connection to be created instead of an existing connection to be returned.
+* If you intend to use extended ASCII or Unicode characters in Airflow, you have to provide a proper connection string to Airflow MySQL database, which defines charset explicitly, ex.:
+`sql_alchemy_conn = mysql://airflow@localhost:3306/airflow?charset=utf8`
+Otherwise you will experience exceptions thrown by WTForms templating and other Airflow modules:
+`UnicodeDecodeError: 'ascii' codec can't decode byte 0xae in position 506: ordinal not in range(128)`
 
 Other useful Tips and Tricks: 
 
