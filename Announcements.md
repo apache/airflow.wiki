@@ -1,4 +1,9 @@
 ***
+### April 6, 2016
+* We now have an Apache Airflow meet-up group for folks in the Bay Area: Sign up today to get notified of upcoming meet-ups! 
+  * [Bay Area Apache Airflow (Incubating) Meetup](http://www.meetup.com/Bay-Area-Apache-Airflow-Incubating-Meetup/)
+
+***
 ### March 28, 2016
 * Folks, A new release (`1.7.0`) is out via [Pypi](https://pypi.python.org/pypi/airflow/1.7.0) and [git tag](https://github.com/airbnb/airflow/releases/tag/1.7.0)
 
