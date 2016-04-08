@@ -7,13 +7,13 @@
 - Revise `start_date`
   - [ ] optional for DAGs
   - [ ] remove for Tasks
-- [ ] Add sensible defaults for all parameters
+- [ ] Add sensible defaults for all parameters (Done: `owner=Airflow`)
 - [ ] Autogenerate task_ids?
-- [ ] Defer/infer DAG membership
+- [x] Defer/infer DAG membership [#1318](https://github.com/airbnb/airflow/pull/1318)
 - Syntactic sugar
   - [ ] @decorator syntax for creating tasks
-  - [ ] DAGs as context managers
-  - [ ] "pipe" chain syntax
+  - [x] DAGs as context managers [#1318](https://github.com/airbnb/airflow/pull/1318)
+  - [x] "bitshift" (`>>`, `<<`) chain syntax [#1318](https://github.com/airbnb/airflow/pull/1318)
   - [ ] "call" chain syntax?
 
 
