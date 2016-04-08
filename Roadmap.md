@@ -42,7 +42,7 @@ Champions are typically committers, but don't need to be. These Road Map Items r
     * https://github.com/airbnb/airflow/issues/1057 (pool over-subscription)
     * https://github.com/airbnb/airflow/issues/1085 (concurrency not honored)
 
-* *Backfill offers a parallel code path to scheduling*
+* *Backfill offers a parallel code path to scheduling* - **Champion : Jeremiah**
   * As such, it may not honor concurrent parameters
     * https://github.com/airbnb/airflow/issues/1057 (pool over-subscription)
     * https://github.com/airbnb/airflow/issues/1085 (concurrency not honored)
