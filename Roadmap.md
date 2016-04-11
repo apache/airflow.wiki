@@ -10,17 +10,25 @@ Champions are typically committers, but don't need to be. These Road Map Items r
 
 ***
 ### Roadmap
+
+#### General
 * *More Frequent Release Cycles* - **Champion : Max**
-
-* *Move towards Apache-community Friendly Licensed Dependencies*
-  * Survey all of our dependencies and ensure they meet with Apache licensing requirements : note [Apache License Black List](http://www.apache.org/legal/resolved.html#category-x)
-
-* *Remove Dependence on running everything in UTC or in a single TZ*
-
-* *Add DAG Development Workflow* - **Champion : Sid**
 
 * *Fault-isolation & dependency isolation*
   * via better packaging/execution - **Champion : Max**
+
+* *Improving Testing* 
+
+#### Documentation
+
+Airflow is a broad platform and documentation is critical not only for getting new users up and running but also helping users discover and utilize all of Airflow's features.
+
+* *Add DAG Development Workflow* - **Champion : Sid**
+
+
+#### Python API
+
+DAGs are code; the easier that code is to write, the better.
 
 * *Rethink Start Date Handling* - **Champion : Jeremiah**
   * The start date is confusing and not consistently handled or exposed throughout the web app. If I recall correctly, in some places, the execution date and start date are reversed.
@@ -28,8 +36,15 @@ Champions are typically committers, but don't need to be. These Road Map Items r
 * *Remove Start_Date & Interval from the DAG and let them be set by a UI calendar widget*
   * This way, they will only be set to allowed values! 
 
+* *Remove Dependence on running everything in UTC or in a single TZ*
+
 * *Streamline workflow* - **Champion : Jeremiah**
   * See [proposal](https://github.com/airbnb/airflow/wiki/Proposal:-streamlined-workflow)
+
+
+#### Execution
+
+The heart and soul of Airflow.
 
 * *Ensure correct handling of Skipped tasks* - **Champion : Sid**
   * `depends_on_past=True and Skipped` : [1155](https://github.com/airbnb/airflow/issues/1155) **(Fixed)**
@@ -55,13 +70,22 @@ Champions are typically committers, but don't need to be. These Road Map Items r
 
 * *Backfill Oddity* : needs one successful run!
 
+#### Security
+
 * *Security*
   * Kerberize API, Webaccess - **Champion: Bolke**
   * Role based access to Web (UI) - **Champion: Chris**
 
+#### CLI
 * *CLI to use API*
 
-* *Improving Testing* 
+
+#### UI
 
 * *Revamp Connections UI*
   * Increasingly, connections are putting fields in "extras", which works but means the correct fields are almost impossible to discover for new users. JDBCHook and GCloud hack the UI screen to show fields which are then automatically put into "extras", and that behavior should be supported more widely.
+
+#### Apache
+
+* *Move towards Apache-community Friendly Licensed Dependencies*
+  * Survey all of our dependencies and ensure they meet with Apache licensing requirements : note [Apache License Black List](http://www.apache.org/legal/resolved.html#category-x)
