@@ -41,6 +41,8 @@ DAGs are code; the easier that code is to write, the better.
 * *Streamline workflow* - **Champion : Jeremiah**
   * See [proposal](https://github.com/airbnb/airflow/wiki/Proposal:-streamlined-workflow)
 
+* *DAGRun-level triggers* **Champion : Jeremiah**
+  * Would be helpful to tie Operators to DagRun state somehow, so they could act as a cleanup. For example, say a DAG begins by launching a cluster, then fails while trying to execute a command on the cluster. The cleanup Operator would make sure the cluster was properly shut down. This could be mimicked today with a "one_failed" trigger attached to every node in the DAG.
 
 #### Execution
 
