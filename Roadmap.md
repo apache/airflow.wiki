@@ -80,12 +80,15 @@ The heart and soul of Airflow.
 
 #### CLI
 * *CLI to use API*
+* *Ability to delete DAGs*
 
 
 #### UI
 
 * *Revamp Connections UI*
   * Increasingly, connections are putting fields in "extras", which works but means the correct fields are almost impossible to discover for new users. JDBCHook and GCloud hack the UI screen to show fields which are then automatically put into "extras", and that behavior should be supported more widely.
+
+* *Ability to delete DAGs*
 
 #### Apache
 
