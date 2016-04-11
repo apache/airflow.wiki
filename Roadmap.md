@@ -94,3 +94,7 @@ The heart and soul of Airflow.
 
 * *Move towards Apache-community Friendly Licensed Dependencies*
   * Survey all of our dependencies and ensure they meet with Apache licensing requirements : note [Apache License Black List](http://www.apache.org/legal/resolved.html#category-x)
+
+#### Deprecated Features
+* *Break API compatibility on major releases in order to deprecate features*
+  * https://github.com/airbnb/airflow/issues/1286
