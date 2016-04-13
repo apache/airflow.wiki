@@ -1,6 +1,6 @@
 ***
 ### April 12, 2016
-* A 1.7.1. lightweight tag was mistakenly pushed to master - we don't yet have a viable 1.7.1 release candidate. On April 12, @R39132 deleted the tag on master
+* A 1.7.1. lightweight tag was mistakenly pushed to master - we don't yet have a viable 1.7.1 release candidate. On April 12, @r39132 deleted the tag on master
 
 ***
 ### April 6, 2016
