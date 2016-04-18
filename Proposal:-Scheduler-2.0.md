@@ -1,11 +1,31 @@
+
+## Proposal
 The primary workhorse job for execution is the `DagRunJob`. As the name suggests, this job is responsible for executing DagRuns.
 
 The current Scheduler and Backfill have two different ways of running tasks, loosely coupled to the concept of DagRuns. This creates conflicts and confusion. This version ties execution much more closely to DagRuns.
 
 DagRuns can be submitted to the DagRun job for execution, and the DagRunJob maintains a set of DagRuns that it's trying to run. By calling its methods, it will work through its respective DagRuns. By creating a loop, the DagRunJob can continue until they have all completed (or forever).
 
+## Framework in progress
+https://github.com/airbnb/airflow/compare/master...jlowin:scheduler-2
+
+## Classes 
 ### `DagRunJob`
-`DagRunJob` is a Job that has methods for executing and managing DagRuns.
+`DagRunJob` is a Job that has methods for executing and managing DagRuns. It has the following `_execute` structure:
+
+```python
+    # dagruns are submitted by calling dagrunjob.submit_dagruns(*drs)
+    def _execute(self):
+
+        self.executor.start()
+
+        while self.dagruns:
+            self.process_dagruns()
+            self.executor.heartbeat()
+            self.heartbeat()
+
+        self.executor.end()
+```
 #### Methods
 - `submit_dagrun()`
 Submit a DagRun for execution (stored in `self.dagruns`)
@@ -21,7 +41,7 @@ Manage SLAs and send notification emails
 
 ### `SchedulerJob`
 
-`SchedulerJob` is a subclass of DagRunJob with the following `_execute` structure:
+`SchedulerJob` is a subclass of DagRunJob with the following `_execute` pseudo-structure:
 ```python
 while [loop criteria]:
     runs = self.schedule_dags()
@@ -37,7 +57,7 @@ Examine all Dags (either in a specific list or in the DAGS_FOLDER` and schedule 
 
 ### `BackfillJob`
 
-`BackfillJob ` is a subclass of DagRunJob with the following `_execute` structure:
+`BackfillJob ` is a subclass of DagRunJob with the following `_execute` pseudo-structure:
 ```python
     # runs = a list of new dagruns that represent the requested backfill
     self.submit_dagruns(*runs)    
