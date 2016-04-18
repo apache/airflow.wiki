@@ -57,10 +57,13 @@ Examine all Dags (either in a specific list or in the DAGS_FOLDER` and schedule 
 
 ### `BackfillJob`
 
-`BackfillJob ` is a subclass of DagRunJob with the following `_execute` pseudo-structure:
+`BackfillJob ` is a subclass of DagRunJob with the same _execute structure as the base class. Before running _execute, however, it first submits all of the required DagRuns to itself:
 ```python
     # runs = a list of new dagruns that represent the requested backfill
     self.submit_dagruns(*runs)    
+    super()._execute()
+
+    # as a reminder, execute looks like this:
     while self.dagruns:
         self.process_dagruns()
         self.executor.heartbeat()
