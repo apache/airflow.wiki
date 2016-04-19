@@ -8,6 +8,24 @@ DagRuns can be submitted to the DagRun job for execution, and the DagRunJob main
 
 ## Framework in progress
 https://github.com/airbnb/airflow/compare/master...jlowin:scheduler-2
+## Questions/Changes
+- (major changes are tracked in `UPDATING.md`)
+- Scheduler behavior
+  - Previously, Scheduler had the following behavior:
+
+     1. if `schedule_interval` == @once and has never been scheduled, run the dag now
+     2. if the DAG has never been scheduled, see if it's ever been run at all. If it has run, the first scheduled date is 4 `schedule_intervals` prior to that run. If it's never run, use the earliest task start date (but not the dag start date?) 
+     3. if the DAG has been scheduled, add `schedule_interval` to the last scheduled date
+     4. make sure the next run date is >= the dag's start_date
+     5. make sure the next run date PLUS `schedule_interval` is <= now, indicating that the entire period has passed
+
+  - New behavior:
+
+     1. if `schedule_interval` == @once and has never been scheduled, run the dag now
+     2. **Different:** if the DAG has never been scheduled, figure out the first date that SHOULD have been scheduled (probably `dag.start_date + schedule_interval`)
+     3. if the DAG has been scheduled, add `schedule_interval` to the last scheduled date
+     4. make sure the next run date is >= the dag's start_date
+     5. make sure the next run date PLUS `schedule_interval` is <= now, indicating that the entire period has passed
 
 ## Classes 
 ### `DagRunJob`
