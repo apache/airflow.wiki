@@ -11,21 +11,22 @@ https://github.com/airbnb/airflow/compare/master...jlowin:scheduler-2
 ## Questions/Changes
 - (major changes are tracked in `UPDATING.md`)
 - Scheduler behavior
-  - Previously, Scheduler had the following behavior:
+  - Scheduling logic
 
      1. if `schedule_interval` == @once and has never been scheduled, run the dag now
-     2. if the DAG has never been scheduled, see if it's ever been run at all. If it has run, the first scheduled date is 4 `schedule_intervals` prior to that run. If it's never run, use the earliest task start date (but not the dag start date?) 
+     2. **PREVIOUSLY:**if the DAG has never been scheduled, see if it's ever been run at all. If it has run, the first scheduled date is 4 `schedule_intervals` prior to that run. If it's never run, use the earliest task start date (but not the dag start date?) 
+
+        **NOW:** if the DAG has never been scheduled, figure out the first date that SHOULD have been scheduled (probably `dag.start_date + schedule_interval`)
      3. if the DAG has been scheduled, add `schedule_interval` to the last scheduled date
      4. make sure the next run date is >= the dag's start_date
      5. make sure the next run date PLUS `schedule_interval` is <= now, indicating that the entire period has passed
 
-  - New behavior:
+  - In addition to scheduling new DagRuns, Scheduler tries to run ANY active DagRun (possibly restricted to specific dag_ids). This means Scheduler will try to run backfills and subdags, if they have created DagRuns. 
 
-     1. if `schedule_interval` == @once and has never been scheduled, run the dag now
-     2. **Different:** if the DAG has never been scheduled, figure out the first date that SHOULD have been scheduled (probably `dag.start_date + schedule_interval`)
-     3. if the DAG has been scheduled, add `schedule_interval` to the last scheduled date
-     4. make sure the next run date is >= the dag's start_date
-     5. make sure the next run date PLUS `schedule_interval` is <= now, indicating that the entire period has passed
+  - Scheduler used to prioritize ALL queued tasks. Now it only prioritizes tasks that correspond to its active DagRuns (which could potentially mean ALL, but not necessarily)
+
+- DagRuns
+  - DagRuns can be locked (and unlocked). DagRunJob locks DagRuns when it's trying to execute them, and won't try to execute DagRuns if they are locked. This means multiple DagRunJobs can all run at the same time without stepping on each other. In particular, a BackfillJob might create DagRuns that are actually executed by the Scheduler. This is ok.
 
 ## Classes 
 ### `DagRunJob`
