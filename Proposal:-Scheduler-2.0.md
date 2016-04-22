@@ -9,7 +9,30 @@ DagRuns can be submitted to the DagRun job for execution, and the DagRunJob main
 ## Framework in progress
 https://github.com/airbnb/airflow/compare/master...jlowin:scheduler-2
 ## Questions/Changes
-- (major changes are tracked in `UPDATING.md`)
+- (major API changes are tracked in `UPDATING.md`)
+
+- DagRuns
+  - A DagRun represents the execution of a certain DAG on a date, just as a TaskInstance represents the execution of a certain task on a date. As such, we don't want multiple DagRuns for the same dag/date, because they would all just point at the same taskinstances and therefore have no additional value. 
+
+  **This appears to already be enforced in Airflow via unique constraint** but needs to be fleshed out. Right now it doesn't create any issues because only the Scheduler creates DagRuns, and only in sequence, but if Backfill also created a DagRun it could create a conflict with an existing scheduled DagRun.
+
+  If a DagRun uniquely identifies a dag/date, then a few current DagRun attributes become meaningless, in particular id, run_id, and external_trigger. For example, we don't need a run_id if (dag_id, execution_date) is sufficient to identify a DagRun. These fields would be helpful if more than one DagRun could point at a certain day, but that has never been allowed and is simply more formally enforced in Scheduler 2.0.
+
+  ** the `conf` parameter should probably be rethought as well, for the same reason. It's tied to the method of execution.
+
+  - DagRuns can be locked (and unlocked). DagRunJob locks DagRuns when it's trying to execute them, and won't try to execute DagRuns if they are locked. This means multiple DagRunJobs can all run at the same time without stepping on each other. In particular, a BackfillJob might create DagRuns that are actually executed by the Scheduler. This is ok.
+
+  - DagRuns have a "run" method which loads up all the TaskInstances they cover and tries to execute them (one time). 
+
+  - DagRuns have a `PENDING` state. If we expand the use of DagRuns, they can't all start `RUNNING` because there is a constraint on `max_active_dag_runs`. `PENDING` lets us create the DAGRUN but not use it until we're ready.
+
+- DAGs
+  - `schedule_dag()`
+  The logic for scheduling a DAG moves from the Scheduler to the DAG itself, where it can be more easily reused.
+
+  - `update_dagrun_states()`
+  The DAG can review its outstanding DagRuns and update their states (Pending -> Active, Active -> Success/Failed)
+
 - Scheduler behavior
   - Scheduling logic
 
@@ -25,10 +48,35 @@ https://github.com/airbnb/airflow/compare/master...jlowin:scheduler-2
 
   - Scheduler used to prioritize ALL queued tasks. Now it only prioritizes tasks that correspond to its active DagRuns (which could potentially mean ALL, but not necessarily)
 
-- DagRuns
-  - DagRuns can be locked (and unlocked). DagRunJob locks DagRuns when it's trying to execute them, and won't try to execute DagRuns if they are locked. This means multiple DagRunJobs can all run at the same time without stepping on each other. In particular, a BackfillJob might create DagRuns that are actually executed by the Scheduler. This is ok.
+## Issues
+- Can't get DagRunModelView to create new DagRuns (mostly because I don't know flask well...)
 
 ## Classes 
+### DagRun
+`DagRun` has been updated a lot. The new table looks like this:
+```python
+
+    __tablename__ = "dag_run"
+
+    dag_id = Column(String(ID_LEN), primary_key=True)
+    execution_date = Column(DateTime, default=func.now(), primary_key=True)
+    start_date = Column(DateTime, default=func.now())
+    end_date = Column(DateTime)
+    state = Column(String(50), default=State.PENDING)
+    conf = Column(PickleType)
+    locked = Column(Boolean, default=False)
+
+    __table_args__ = (
+        Index('dr_dag_date', dag_id, execution_date, unique=True)
+    )
+
+New methods:
+  - [comparison operators] for sorting and inclusion in sets
+  - `set_state()`
+    Logic for changing the DagRun's state. For example, moving from PENDING -> RUNNING sets the start_date; moving from RUNNING -> SUCCESS sets the end_date
+
+    
+```
 ### `DagRunJob`
 `DagRunJob` is a Job that has methods for executing and managing DagRuns. It has the following `_execute` structure:
 
