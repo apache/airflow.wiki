@@ -1,6 +1,6 @@
 ***
 ### April 22, 2016
-* @r39132 (Sid) will be speaking on July 23 at [Data Day Seattle](http://datadayseattle.com/)
+* @r39132 (Sid) will be speaking on July 23 at [Data Day Seattle](http://datadayseattle.com/sessions#anand)
   * If there is enough interest, I'd be happy to also speak at a meetup
 
 ### April 12, 2016
