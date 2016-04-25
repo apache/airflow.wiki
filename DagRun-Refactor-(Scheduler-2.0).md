@@ -7,7 +7,7 @@ The current Scheduler and Backfill have two different ways of running tasks, loo
 DagRuns can be submitted to the DagRun job for execution, and the DagRunJob maintains a set of DagRuns that it's trying to run. By calling its methods, it will work through its respective DagRuns. By creating a loop, the DagRunJob can continue until they have all completed (or forever).
 
 ## Framework in progress
-https://github.com/airbnb/airflow/compare/master...jlowin:scheduler-2
+https://github.com/airbnb/airflow/compare/master...jlowin:dagrun-refactor
 ## Questions/Changes
 - (major API changes are tracked in `UPDATING.md`)
 
