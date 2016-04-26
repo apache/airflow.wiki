@@ -65,6 +65,9 @@ https://github.com/airbnb/airflow/compare/master...jlowin:dagrun-refactor
 - Can't get DagRunModelView to create new DagRuns (mostly because I don't know flask well...)
 
 # Classes
+
+Notable additions and changes.
+
 ## DagRun
 ##### Definition
 `DagRun` has been updated a lot. The new table looks like this:
@@ -98,6 +101,14 @@ __table_args__ = (
   - `run()`
     - Runs the DagRun by submitting all eligible tasks to the executor. Does NOT loop or make sure the DagRun completes; this is just one pass through the tasks. Returns a progress object with detailed information but what tasks were able to run.
 
+## `DAG`
+##### Methods
+- `on_schedule()` 
+  -  checks if a date is on the DAG's schedule or not
+- `schedule_dag()`
+  - Formerly a method of SchedulerJob, this method creates new DagRuns according to the DAG's schedule.
+- `update_dagrun_states()`
+  - Formerly `get_active_dagruns()`, this method used to BOTH update dagrun_states AND return DagRuns for the Scheduler. Now it just updates states.
 
 
 ## `DagRunJob`
