@@ -7,7 +7,6 @@ Airflow is a platform to programmatically author, schedule and monitor workflows
 **Main TOC**
 * [Announcements](https://github.com/airbnb/airflow/wiki/Announcements)
 * [Roadmap](https://github.com/airbnb/airflow/wiki/Roadmap)
-* [Roles](https://github.com/airbnb/airflow/wiki/Roles)
 * [Committers](https://github.com/airbnb/airflow/wiki/Committers)
 * [Meet-ups](https://github.com/airbnb/airflow/wiki/Meetups)
 * [Common Pitfalls](https://github.com/airbnb/airflow/wiki/Common-Pitfalls)
