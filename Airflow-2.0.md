@@ -73,11 +73,12 @@ Additionally, we should make other changes to the documentation.
 For each type of change, we should add notifications at the time of use so that the user doesn't have to read the documentation::
 Name | Status | Issue | Description
 -- | -- | -- | --
-Python API | *WIP**  | #8765  |  Most of the changes have DeprecationWarning, but we can also detect common issues with upgrade-check.
-CLI |  WIP | #10109  |  We can detect the use of the old command and propose to use the new one.
-REST API |   | #9888  |  We send the message in HTTP headers.
-Database schema |   | #8765  | We can also detect known issues with upgrade-check. 
-Configuration |   | #8765  | We can also detect known issues with upgrade-check. 
+Python | **Done** | ? | In Airflow 1.10, there is a message announcing that the next release will not support Python 2.7.
+Python API | *WIP**  | https://github.com/apache/airflow/issues/8765  |  Most of the changes have DeprecationWarning, but we can also detect common issues with upgrade-check.
+CLI |  WIP | https://github.com/apache/airflow/issues/10109  |  We can detect the use of the old command and propose to use the new one.
+REST API |   | https://github.com/apache/airflow/issues/9888  |  We send the message in HTTP headers.
+Database schema |   | https://github.com/apache/airflow/issues/8765  | We can also detect known issues with upgrade-check. 
+Configuration |   | https://github.com/apache/airflow/issues/8765  | We can also detect known issues with upgrade-check. 
 
 # Detailed list of issues left
 
