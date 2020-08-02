@@ -31,7 +31,7 @@ Production Helm chart | ? | ?
 | [AIP-10: Multi-layered and multi-stage official Airflow CI image](https://cwiki.apache.org/confluence/display/AIRFLOW/AIP-10+Multi-layered+and+multi-stage+official+Airflow+CI+image) | ✅  | ? |
 | [AIP-21: Changes in import paths](https://cwiki.apache.org/confluence/display/AIRFLOW/AIP-21%3A+Changes+in+import+paths) | ✅  |  |
 | [AIP-16: Use nested commands in CLI](https://cwiki.apache.org/confluence/display/AIRFLOW/AIP-16%3A+Use+nested+commands+in+CLI) | ✅  |  |
-| [AIP-15 Support Multiple-Schedulers for HA & Better Scheduling Performance](https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=103092651) | WIP |  |
+| [AIP-15 Support Multiple-Schedulers for HA & Better Scheduling Performance](https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=103092651) | WIP | [Link](https://github.com/apache/airflow/issues/9630) |
 | [AIP-32: Airflow REST API](https://cwiki.apache.org/confluence/display/AIRFLOW/AIP-32%3A+Airflow+REST+API) | WIP | [Link](https://github.com/apache/airflow/issues/8107) |
 | [AIP-26 Production-ready Airflow Docker Image and helm chart](https://cwiki.apache.org/confluence/display/AIRFLOW/AIP-26+Production-ready+Airflow+Docker+Image+and+helm+chart) | WIP |  |
 | [AIP-3 Drop support for Python 2](https://cwiki.apache.org/confluence/display/AIRFLOW/AIP-3+Drop+support+for+Python+2) | ✅  |  |
