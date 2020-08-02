@@ -1,3 +1,3 @@
 ### Introduction
 
-The Airflow Wiki has moved to the [Apache Airflow Wiki](https://cwiki.apache.org/confluence/display/AIRFLOW/Airflow+Home)
+We are experimentally adding Wiki to see if it makes sense to move the wiki back from Confluence's CWiki.
