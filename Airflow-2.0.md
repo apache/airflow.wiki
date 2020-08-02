@@ -68,6 +68,10 @@ Additionally, we should make other changes to the documentation.
 | Double check UPDATING.md for "2.0" doesn't include things already released | Not started  | https://github.com/apache/airflow/issues/9641|
 | Double check UPDATING.md for "2.0" doesn't include breaking changes in import paths | Not started |  https://github.com/apache/airflow/issues/10104 
 
+# Detailed list of issues left
+
+All the issues that are targeted for Airflow 2.0 are added to [Airflow 2.0 Milestone](https://github.com/apache/airflow/milestone/3).
+
 # Task-force group
 
 We are planning to set up regular meetings to discuss the necessary work to be able to release Airflow 2.0. 
