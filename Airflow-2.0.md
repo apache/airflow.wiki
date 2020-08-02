@@ -68,6 +68,17 @@ Additionally, we should make other changes to the documentation.
 | Double check UPDATING.md for "2.0" doesn't include things already released | Not started  | https://github.com/apache/airflow/issues/9641|
 | Double check UPDATING.md for "2.0" doesn't include breaking changes in import paths | Not started |  https://github.com/apache/airflow/issues/10104 
 
+**Runtime warnings:**
+
+For each type of change, we should add notifications at the time of use so that the user doesn't have to read the documentation::
+Name | Status | Issue | Description
+-- | -- | -- | --
+Python API | *WIP**  | #8765  |  Most of the changes have DeprecationWarning, but we can also detect common issues with upgrade-check.
+CLI |  WIP | #10109  |  We can detect the use of the old command and propose to use the new one.
+REST API |   | #9888  |  We send the message in HTTP headers.
+Database schema |   | #8765  | We can also detect known issues with upgrade-check. 
+Configuration |   | #8765  | We can also detect known issues with upgrade-check. 
+
 # Detailed list of issues left
 
 All the issues that are targeted for Airflow 2.0 are added to [Airflow 2.0 Milestone](https://github.com/apache/airflow/milestone/3).
