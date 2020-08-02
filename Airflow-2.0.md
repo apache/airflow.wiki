@@ -3,7 +3,7 @@ This entry is based on https://github.com/apache/airflow/issues/10085 as we are 
 # Release date/scope
 
 We need to specify the release date and determine the scope of work. The scope of work used to be described here 
-but we moved it to the current wiki page https://cwiki.apache.org/confluence/display/AIRFLOW/Airflow+2.0)
+but we moved it to this wiki page [Original CWiki page](https://cwiki.apache.org/confluence/display/AIRFLOW/Airflow+2.0)
 
 [Discussion Link](https://lists.apache.org/thread.html/r0abba3669962f101d787ad793611ba436d35c8e022aa565705778b7d%40%3Cdev.airflow.apache.org%3E)
 
