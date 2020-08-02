@@ -69,7 +69,7 @@ Additionally, we should make other changes to the documentation.
 
 # Task-force group
 
-I heard that some members want to set up regular meetings to discuss the necessary work to be able to release Airflow 2.0. 
+We are planning to set up regular meetings to discuss the necessary work to be able to release Airflow 2.0. 
 
 More information: ?
 Status: **WIP**
