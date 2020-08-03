@@ -1,3 +1,3 @@
 Most important pages
 
-* [Home](https://github.com/apache/airflow/wiki)
+* [Apache Airflow Documentation Index](https://github.com/apache/airflow/wiki)
