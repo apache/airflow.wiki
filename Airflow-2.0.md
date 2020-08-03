@@ -14,7 +14,7 @@ Apart from defining the scope of work, we should also complete these tasks.
 
 **High-level features**
 
-Feaature | Status | More information
+Feature | Status | More information
 -- | -- | --
 KEDA |  Done  | ?  
 Improve Webserver performance | ?  |  
