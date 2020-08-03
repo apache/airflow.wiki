@@ -1,3 +1,4 @@
-### Introduction
+### Apache Airflow Documentation Index
 
-We are experimentally adding Wiki to see if it makes sense to move the wiki back from Confluence's CWiki.
+The most important links to Apache Airflow Documentation is here:
+
